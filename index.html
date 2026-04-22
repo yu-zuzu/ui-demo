@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>使いにくいUI体験（強化版）</title>
+<style>
+  body { font-family: sans-serif; background: #f0f0f0; }
+  .container { width: 400px; margin: 50px auto; padding: 20px; background: white; }
+  button { padding: 10px; margin: 10px; }
+  .fake-button { color: blue; text-decoration: underline; cursor: pointer; }
+  select, input { margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>会員登録（がんばってください）</h2>
+
+  <label>ニックネーム：</label><br>
+  <input type="text"><br><br>
+
+  <label>メール：</label><br>
+  <input type="text" id="email"><br><br>
+  
+  <script>
+  setInterval(() => {
+    const val = document.getElementById("email").value;
+  
+    if(val && (!val.includes("@") || !val.includes("."))){
+      alert("メールの形式が違います！");
+    }
+  }, 5000);
+  </script>
+
+  <!-- 誕生日（めちゃくちゃ） -->
+  <label>誕生日：</label><br>
+
+  年：
+  <select>
+    <script>
+      for(let y=1920;y<=2900;y++){
+        document.write(`<option>${y}</option>`)
+      }
+    </script>
+  </select><br>
+
+  月：
+  <select>
+    <option>February</option>
+    <option>January</option>
+    <option>May</option>
+    <option>April</option>
+    <option>August</option>
+    <option>October</option>
+    <option>March</option>
+    <option>June</option>
+    <option>July</option>
+    <option>December</option>
+    <option>September</option>
+    <option>November</option>
+   
+  </select><br>
+
+  日：<br>
+  <input type="text" id="day"><br>
+<button onclick="checkDay()">確認</button>
+
+<script>
+function checkDay(){
+  const val = document.getElementById("day").value;
+  
+  if(!/^[ぁ-ん]+$/.test(val)){
+    alert("入力形式が正しくありません");
+  }else{
+    alert("OKです");
+  }
+}
+</script>
+
+  <!-- 血液型（地獄） -->
+  <label>血液型：</label><br>
+  <select>
+    <option>Z</option><option>Y</option><option>X</option><option>W</option><option>V</option>
+    <option>U</option><option>T</option><option>S</option><option>R</option><option>Q</option>
+    <option>P</option><option>O</option><option>N</option><option>M</option><option>L</option>
+    <option>K</option><option>J</option><option>I</option><option>H</option><option>G</option>
+    <option>F</option><option>E</option><option>D</option><option>C</option><option>B</option>
+    <option>A</option>
+  </select><br><br>
+
+  <!-- 押せそうで押せない -->
+  <div>登録する</div>
+
+  <!-- 変な動きするボタン -->
+  <button onclick="alert('前のページに戻ります')">送信</button>
+
+  <!-- 実は押せる文章 -->
+  <p class="fake-button" onclick="alert('クリックされました')">
+    ※利用規約を確認する
+  </p>
+
+  <!-- 配置がおかしい -->
+  <button style="position:absolute; top:10px; left:10px;"
+  onclick="alert('登録完了'); location.href='result.html'">
+    決定
+    </button>
+
+  <button onclick="fakeSubmit()">登録する</button>
+
+<script>
+function fakeSubmit(){
+  alert("このボタンは広告です");
+  
+  let result = confirm("入力内容を削除します。本当によろしいですか？");
+  
+  if(result){
+    alert("削除しました");
+  }else{
+    alert("やっぱり削除しました");
+  }
+  
+  document.querySelectorAll("input, select, textarea").forEach(el => {
+  el.value = "";
+});
+}
+
+</script>
+日（ひらがなで入力してください）：<br>
+
+
+</div>
+
+</body>
+</html>
